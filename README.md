@@ -1,6 +1,6 @@
-# okf-listfirst
+# listfirst
 
-OKF バンドル（Markdown + YAML frontmatter のフォルダ）の上で、GTD 風にタスクを回すための取り決め。ツールではなくレシピです。
+Markdown のリストとフォルダだけで、GTD 風にタスクを回すための取り決め。ツールではなくレシピです。ただのフォルダ、Obsidian の vault、OKF のバンドルなど、置き場所は問いません。
 
 - 本人は `inbox/` に放り込み、`inbox.md` に走り書きするだけ。
 - 整理役（人でもエージェントでもよい）が、リストを正としてフォルダを整え、`log.md` に記録する。
