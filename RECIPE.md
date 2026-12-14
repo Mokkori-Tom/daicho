@@ -1,6 +1,6 @@
-# OKF で GTD を回すレシピ
+# okf-listfirst — OKF バンドルでタスクを回すレシピ
 
-OKF バンドル（Markdown + YAML frontmatter のフォルダ）の上で GTD を回すための取り決め。
+OKF バンドル（Markdown + YAML frontmatter のフォルダ）の上で、GTD 風にタスクを回すための取り決め。
 本人は放り込むだけで、整理は「整理役」が行う。整理役は人でもエージェントでもよい。
 特定のツールにもその版にも依存しない。OKF のバンドルを読み書きできれば、何を使ってもよい。
 

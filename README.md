@@ -1,4 +1,4 @@
-# okf-gtd
+# okf-listfirst
 
 OKF バンドル（Markdown + YAML frontmatter のフォルダ）の上で GTD を回すための取り決め。ツールではなくレシピです。
 
