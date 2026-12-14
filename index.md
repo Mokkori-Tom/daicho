@@ -2,19 +2,26 @@
 
 このフォルダは listfirst の取り決めで回している。整理のしかたは [AGENTS.md](./AGENTS.md)、取り決めの全体は [RECIPE.md](./RECIPE.md)。
 
-## リスト
+## 役割
 
-- [inbox](./inbox.md) - 走り書き。ファイルは [inbox/](./inbox/) に放り込む
-- [next](./next.md) - 1 回で終わる具体的な作業
-- [waiting](./waiting.md) - 人の返事・完了を待っているもの
-- [projects](./projects.md) - 行動が 2 つ以上要る成果
-- [someday](./someday.md) - まだ始めないもの
+各役割がどのファイル・フォルダかの対応表。既定のままなら書き換えなくてよい。書き方は RECIPE.md の「役割の対応表」。
 
-## 予定
+- inbox: inbox.md inbox/
+- next: next.md
+- waiting: waiting.md
+- projects: projects.md
+- someday: someday.md
+- archive: archive/
+- log: log.md
+- calendar: calendar.org
 
-- カレンダー: （org 形式のファイルの場所を書く。例: `../calendar/calendar.org`）
+## 役割の意味
 
-## 記録
-
-- [log](./log.md) - 整理役と人が追記する記録
-- [archive/](./archive/) - リストから外れたもの
+- inbox - 走り書きと、放り込んだファイル
+- next - 1 回で終わる具体的な作業
+- waiting - 人の返事・完了を待っているもの
+- projects - 行動が 2 つ以上要る成果
+- someday - まだ始めないもの
+- archive - リストから外れたもの
+- log - 整理役と人が追記する記録
+- calendar - 日時の決まった予定（org 形式）

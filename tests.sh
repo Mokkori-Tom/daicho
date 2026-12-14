@@ -111,8 +111,42 @@ s19() { new; lf add next X --own; lf sync
 s20() { D="$BASE/20"; mkdir -p "$BASE"; grep -nE '(^|[[:space:];&|(`])rm[[:space:]]|sed[[:space:]]+-i' "$ROOT/listfirst.sh" | grep -vE '^[0-9]+:[[:space:]]*#' > "$D.out"
   if [ -s "$D.out" ]; then ng "rm か sed -i を使っている"; else ok; fi; }
 
+# ここから: 役割の対応表(index.md の「## 役割」)と、行のどこかにある [名前](パス)
+roles() { printf '%s\n' '# タスク' '' '## 役割' '' "$@" > "$D/index.md"; }
+
+s21() { new; roles '- next: todo.txt'; put todo.txt '2026-12-15 署名して返す @[署名して返す](next/署名して返す/index.md) @home'; lf sync
+  if isdir next/署名して返す; then ok; else ng "todo.txt の行から next/署名して返す ができるはず"; fi; }
+
+s22() { new; roles '- next: todo.txt' '- waiting: todo.txt @待ち'; put todo.txt '2026-12-15 A社から返事待ち @[A](next/A/index.md) @待ち'; put next/A/index.md m; lf sync
+  if isdir waiting/A && ! isdir next/A && [ "$(content todo.txt)" = '2026-12-15 A社から返事待ち @[A](waiting/A/index.md) @待ち' ]; then ok
+  else ng "@待ち の行は waiting。next/A → waiting/A、リンク先が waiting/A/index.md のはず。今: $(content todo.txt)"; fi; }
+
+s23() { new; roles '- next: todo.txt'; printf '%s\n' 'x 2026-12-16 2026-12-15 署名 @[A](next/A/index.md)' '2026-12-15 電話 @[B](next/B/index.md)' > "$D/todo.txt"
+  put next/A/index.md m; put next/B/index.md m; lf sync
+  if isdir archive/A && ! isdir next/A && isdir next/B; then ok; else ng "x で始まる行は完了なので next/A → archive/A、まだの B は next/B のままのはず"; fi; }
+
+s24() { new; roles '- projects: projects/index.md' '- archive: projects/archive/'; put projects/index.md '- [P](P/index.md)'
+  put projects/P/index.md p; put projects/Q/x q; put projects/archive/old/x o; lf sync
+  if isdir projects/P && isdir projects/archive/Q && ! isdir projects/Q && isdir projects/archive/old && [ "$(content projects/index.md)" = '- [P](P/index.md)' ]; then ok
+  else ng "リストが projects/index.md、archive が projects/archive。Q だけが projects/archive/Q へ移り、archive 自身は動かないはず"; fi; }
+
+s25() { new; roles '- projects: projects/index.md'; put projects/index.md '- [R](../next/R/)'; put next/R/x r; lf sync
+  if isdir projects/R && ! isdir next/R && [ "$(content projects/index.md)" = '- [R](R/)' ]; then ok
+  else ng "リンク先はリストのファイルから見た相対パス。next/R → projects/R、リンク先が R/ のはず。今: $(content projects/index.md)"; fi; }
+
+s26() { new; put next.md '- [A](next/A.md)'; put next/A.md a; b=$(snap); lf sync
+  if [ $RC = 1 ] && [ "$(snap)" = "$b" ]; then ok; else ng "役割のフォルダの直下の md は 1 項目 1 フォルダに反するので、何もせず終了コード 1 のはず (rc=$RC)"; fi; }
+
+s27() { new; put waiting.md '- [A](next/A/メモ.md)'; put next/A/メモ.md m; lf sync
+  if isfile waiting/A/メモ.md && [ "$(content waiting.md)" = '- [A](waiting/A/メモ.md)' ]; then ok
+  else ng "md のファイル名は残して waiting/A/メモ.md になるはず。今: $(content waiting.md)"; fi; }
+
+s28() { new; roles '- next: todo.txt'; put todo.txt '2026-12-15 見積を送る @[請求書送付](projects/請求書送付/index.md)'
+  put projects.md '- [請求書送付](projects/請求書送付/index.md)'; put projects/請求書送付/index.md p; lf check
+  if [ $RC = 0 ]; then ok; else ng "todo.txt の行が projects を参照しているので、次の一手ありで終了コード 0 のはず (rc=$RC)"; fi; }
+
 mkdir -p "$BASE"
-[ $# -gt 0 ] || set -- 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20
+[ $# -gt 0 ] || set -- 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28
 for N in "$@"; do "s$N"; done
 echo "合格 $PASS / $((PASS + FAIL))   (試した場所: $BASE)"
 [ $FAIL = 0 ]
