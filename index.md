@@ -10,6 +10,10 @@
 - [projects](./projects.md) - 行動が 2 つ以上要る成果
 - [someday](./someday.md) - まだ始めないもの
 
+## 予定
+
+- カレンダー: （org 形式のファイルの場所を書く。例: `../calendar/calendar.org`）
+
 ## 記録
 
 - [log](./log.md) - 整理役と人が追記する記録
