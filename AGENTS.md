@@ -1,7 +1,7 @@
 # このフォルダの整理のしかた
 
-このフォルダは listfirst の取り決めで回している。整理を頼まれたら [RECIPE.md](./RECIPE.md) に従う。
-（RECIPE.md が手元に無ければ https://github.com/Mokkori-Tom/listfirst から読む。）
+このフォルダは daicho（台帳）の取り決めで回している。整理を頼まれたら [RECIPE.md](./RECIPE.md) に従う。
+（RECIPE.md が手元に無ければ https://github.com/Mokkori-Tom/daicho から読む。）
 
 ## 必ず守ること
 
@@ -17,7 +17,7 @@
 ## 手順
 
 1. 突き合わせ・振り分け・行の追加・点検の関数（`sync` `file` `add` `check`）があるか確かめる。
-2. 無ければ [BUILD.md](./BUILD.md) の手順どおりに `listfirst.sh` を作り、`sh tests.sh` が「合格 28 / 28」になってから使う。通らないまま本番のフォルダに使わない。
+2. 無ければ [BUILD.md](./BUILD.md) の手順どおりに `daicho.sh` を作り、`sh tests.sh` が「合格 28 / 28」になってから使う。通らないまま本番のフォルダに使わない。
 3. `sync --dry-run` で計画を見てから `sync` する。
 4. inbox を 1 件ずつ判断し、`file` と `add` で実行する。済んだら `sync`、最後に `check`。
 5. log.md に追記した行と、`check` の結果を報告する。

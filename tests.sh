@@ -1,5 +1,5 @@
 #!/bin/sh
-# listfirst.sh の合格条件。listfirst.sh と同じフォルダで実行する。
+# daicho.sh の合格条件。daicho.sh と同じフォルダで実行する。
 #   sh tests.sh          全場面
 #   sh tests.sh 1 6 16   選んだ場面だけ
 # 場面ごとに ./t/<実行ごとの名前>/<番号>/ を作って試す。消さないので、要らなくなった t/ は人が片付ける。
@@ -9,13 +9,13 @@ BASE="$ROOT/t/$(date +%Y%m%d%H%M%S)-$$"
 TODAY=$(date +%Y-%m-%d)
 PASS=0; FAIL=0
 
-[ -f "$ROOT/listfirst.sh" ] || { echo "listfirst.sh がこのフォルダにありません"; exit 2; }
+[ -f "$ROOT/daicho.sh" ] || { echo "daicho.sh がこのフォルダにありません"; exit 2; }
 
 ok() { PASS=$((PASS + 1)); echo "OK $N"; }
 ng() { FAIL=$((FAIL + 1)); echo "NG $N: $1"; echo "   出力: $(tail -n 3 "$D.out" 2>/dev/null | tr '\n' ' ')"; }
 new() { D="$BASE/$N"; mkdir -p "$D"; : > "$D.out"; }
 put() { mkdir -p "$D/$(dirname "$1")"; printf '%s\n' "$2" > "$D/$1"; }
-lf() { sh "$ROOT/listfirst.sh" -C "$D" -w test "$@" > "$D.out" 2>&1; RC=$?; }
+lf() { sh "$ROOT/daicho.sh" -C "$D" -w test "$@" > "$D.out" 2>&1; RC=$?; }
 isdir() { [ -d "$D/$1" ]; }
 isfile() { [ -f "$D/$1" ]; }
 content() { cat "$D/$1" 2>/dev/null; }
@@ -108,7 +108,7 @@ s19() { new; lf add next X --own; lf sync
   if grep -qxF -- '- [X](./next/X/)' "$D/next.md" 2>/dev/null && isdir next/X; then ok
   else ng "next.md に '- [X](./next/X/)' が足され、sync で next/X ができるはず。今: $(content next.md)"; fi; }
 
-s20() { D="$BASE/20"; mkdir -p "$BASE"; grep -nE '(^|[[:space:];&|(`])rm[[:space:]]|sed[[:space:]]+-i' "$ROOT/listfirst.sh" | grep -vE '^[0-9]+:[[:space:]]*#' > "$D.out"
+s20() { D="$BASE/20"; mkdir -p "$BASE"; grep -nE '(^|[[:space:];&|(`])rm[[:space:]]|sed[[:space:]]+-i' "$ROOT/daicho.sh" | grep -vE '^[0-9]+:[[:space:]]*#' > "$D.out"
   if [ -s "$D.out" ]; then ng "rm か sed -i を使っている"; else ok; fi; }
 
 # ここから: 役割の対応表(index.md の「## 役割」)と、行のどこかにある [名前](パス)

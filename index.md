@@ -1,6 +1,6 @@
 # タスク
 
-このフォルダは listfirst の取り決めで回している。整理のしかたは [AGENTS.md](./AGENTS.md)、取り決めの全体は [RECIPE.md](./RECIPE.md)。
+このフォルダは daicho（台帳）の取り決めで回している。整理のしかたは [AGENTS.md](./AGENTS.md)、取り決めの全体は [RECIPE.md](./RECIPE.md)。
 
 ## 役割
 
