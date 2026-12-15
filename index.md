@@ -14,6 +14,7 @@
 - archive: archive/
 - log: log.md
 - calendar: calendar.org
+- notes: （行動に結び付かない知識を置くノートの場所）
 
 ## 役割の意味
 
@@ -25,3 +26,4 @@
 - archive - リストから外れたもの
 - log - 整理役と人が追記する記録
 - calendar - 日時の決まった予定（org 形式）
+- notes - 行動に結び付かない知識。daicho の外
