@@ -1,5 +1,7 @@
 # daicho（台帳）
 
+> **アーカイブ済み。** 後継は [mokuroku（目録）](https://github.com/Mokkori-Tom/mokuroku)。
+
 Markdown のリストとフォルダだけで、GTD 風にタスクを回すための取り決め。リストを台帳として正とし、フォルダ（現物）を台帳に合わせる。ツールではなくレシピです。ただのフォルダ、Obsidian の vault、OKF のバンドルなど、置き場所は問いません。
 
 - 本人は `inbox/` に放り込み、`inbox.md` に走り書きするだけ。
